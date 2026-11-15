@@ -81,12 +81,15 @@ describe("ProjectGalleryCard", () => {
       vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(
         20
       );
-      vi.spyOn(HTMLElement.prototype, "offsetTop", "get").mockImplementation(
-        function (this: HTMLElement) {
-          const siblings = Array.from(this.parentElement?.children ?? []);
-          return Math.floor(siblings.indexOf(this) / 3) * 26;
-        }
-      );
+      vi.spyOn(
+        HTMLElement.prototype,
+        "getBoundingClientRect"
+      ).mockImplementation(function (this: HTMLElement) {
+        const siblings = Array.from(this.parentElement?.children ?? []);
+        // Fractional tops, as real layouts produce at many window widths.
+        const top = Math.floor(siblings.indexOf(this) / 3) * 26.4 + 100.6;
+        return { top, bottom: top + 20, height: 20 } as DOMRect;
+      });
     });
 
     afterEach(() => {
@@ -99,6 +102,17 @@ describe("ProjectGalleryCard", () => {
       // Six tags fit in two rows; one slot goes to the badge.
       expect(screen.getByText("+2")).toBeInTheDocument();
       expect(screen.getByText("Regex").closest(".hidden")).not.toBeNull();
+      expect(screen.getByText("NLP").closest(".hidden")).toBeNull();
+    });
+
+    it("keeps overflowing tags hidden after a window resize", () => {
+      render(<ProjectGalleryCard project={project} />);
+
+      fireEvent(window, new Event("resize"));
+
+      expect(screen.getByText("+2")).toBeInTheDocument();
+      expect(screen.getByText("Regex").closest(".hidden")).not.toBeNull();
+      expect(screen.getByText("Go").closest(".hidden")).not.toBeNull();
       expect(screen.getByText("NLP").closest(".hidden")).toBeNull();
     });
   });

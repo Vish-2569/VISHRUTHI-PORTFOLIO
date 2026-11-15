@@ -24,5 +24,6 @@ export const EDUCATION: Education[] = [
     description:
       "Completed schooling under the CBSE curriculum with Computer Science, building an early foundation in programming, problem solving, and mathematics.",
     referenceLink: "https://www.omegaschools.org/",
+    logo: "/images/education/lalaji_logo.png",
   },
 ];

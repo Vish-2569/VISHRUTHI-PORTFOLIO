@@ -69,8 +69,29 @@ describe("ProjectDetailPage", () => {
     }
     expect(screen.getByText(project.intro)).toBeInTheDocument();
     for (const feature of project.uniqueFeatures) {
-      expect(screen.getByText(feature)).toBeInTheDocument();
+      // Features may render their "Label:" prefix in bold, splitting the text.
+      expect(
+        screen.getAllByText(
+          (_, el) => el?.tagName === "SPAN" && el.textContent === feature
+        ).length
+      ).toBeGreaterThan(0);
     }
+  });
+
+  it("shows a disabled demo button until a live link exists", async () => {
+    const noDemo = PROJECTS.find((p) => !p.liveLink);
+    if (!noDemo) return;
+    render(await ProjectDetailPage(params(noDemo.slug)));
+
+    expect(screen.getByLabelText("Live demo coming soon")).toBeInTheDocument();
+  });
+
+  it("renders the scope note when a project has one", async () => {
+    const withNote = PROJECTS.find((p) => p.scopeNote);
+    if (!withNote?.scopeNote) return;
+    render(await ProjectDetailPage(params(withNote.slug)));
+
+    expect(screen.getByText(withNote.scopeNote)).toBeInTheDocument();
   });
 
   it("links the source code and lists the tech stack rows", async () => {
@@ -81,7 +102,8 @@ describe("ProjectDetailPage", () => {
       .find((a) => a.getAttribute("href") === project.link);
     expect(github).toHaveAttribute("target", "_blank");
     for (const entry of project.techStackDetail) {
-      expect(screen.getByText(entry.items)).toBeInTheDocument();
+      // A row can repeat a skill tag (e.g. "Python"), so allow several matches.
+      expect(screen.getAllByText(entry.items).length).toBeGreaterThan(0);
     }
   });
 

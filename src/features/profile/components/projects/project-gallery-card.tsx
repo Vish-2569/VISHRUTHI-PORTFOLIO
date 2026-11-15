@@ -43,15 +43,20 @@ export function ProjectGalleryCard({
     const firstChild = children[0];
     if (!firstChild || firstChild.offsetHeight === 0) return;
 
-    const firstTop = firstChild.offsetTop;
-    const lineHeight = firstChild.offsetHeight;
-    const gap = 6; // flex gap tolerance
-    const maxBottom = firstTop + lineHeight * 2 + gap; // strictly 2 rows
-
+    // Group tags into rows by their exact (sub-pixel) top position and
+    // count how many fit in the first two rows. Comparing rounded offsets
+    // misjudged rows at some window widths.
+    const rowTops: number[] = [];
     let count = 0;
     for (const child of children) {
       if (child.dataset.overflow) continue; // skip the +N badge
-      if (child.offsetTop + child.offsetHeight <= maxBottom) {
+      const top = child.getBoundingClientRect().top;
+      let row = rowTops.findIndex((t) => Math.abs(t - top) < 2);
+      if (row === -1) {
+        rowTops.push(top);
+        row = rowTops.length - 1;
+      }
+      if (row < 2) {
         count++;
       } else {
         break;
@@ -62,6 +67,16 @@ export function ProjectGalleryCard({
     const remaining = project.skills.length - count;
     if (remaining > 0 && count > 0) {
       count = Math.max(1, count - 1);
+    }
+
+    // Re-hide the overflowing tags right away. If the count is unchanged,
+    // React won't re-render, so the classes removed above would otherwise
+    // stay removed (e.g. after a window resize).
+    let tagIndex = 0;
+    for (const child of children) {
+      if (child.dataset.overflow) continue;
+      if (tagIndex >= count) child.classList.add("hidden");
+      tagIndex++;
     }
 
     setVisibleCount(count);

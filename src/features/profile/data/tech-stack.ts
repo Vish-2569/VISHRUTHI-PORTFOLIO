@@ -58,6 +58,42 @@ export const TECH_STACK: TechStack[] = [
     href: "https://opencv.org/",
     categories: ["AI & Data"],
   },
+  {
+    key: "scikit-learn",
+    title: "Scikit-learn",
+    href: "https://scikit-learn.org/",
+    categories: ["AI & Data"],
+  },
+  {
+    key: "pandas",
+    title: "Pandas",
+    href: "https://pandas.pydata.org/",
+    categories: ["AI & Data"],
+  },
+  {
+    key: "numpy",
+    title: "NumPy",
+    href: "https://numpy.org/",
+    categories: ["AI & Data"],
+  },
+  {
+    key: "gemini",
+    title: "Gemini",
+    href: "https://ai.google.dev/",
+    categories: ["AI & Data"],
+  },
+  {
+    key: "langchain-color",
+    title: "LangChain",
+    href: "https://www.langchain.com/",
+    categories: ["AI & Data"],
+  },
+  {
+    key: "whisper",
+    title: "Whisper",
+    href: "https://github.com/openai/whisper",
+    categories: ["AI & Data"],
+  },
 
   // ── C. App Development ───────────────────────────────────────────────────────
   {
@@ -76,6 +112,24 @@ export const TECH_STACK: TechStack[] = [
     key: "zod",
     title: "Zod",
     href: "https://zod.dev/",
+    categories: ["App Development"],
+  },
+  {
+    key: "streamlit",
+    title: "Streamlit",
+    href: "https://streamlit.io/",
+    categories: ["App Development"],
+  },
+  {
+    key: "tailwind",
+    title: "Tailwind CSS",
+    href: "https://tailwindcss.com/",
+    categories: ["App Development"],
+  },
+  {
+    key: "leaflet",
+    title: "Leaflet",
+    href: "https://leafletjs.com/",
     categories: ["App Development"],
   },
 
@@ -102,6 +156,12 @@ export const TECH_STACK: TechStack[] = [
     key: "fastapi",
     title: "FastAPI",
     href: "https://fastapi.tiangolo.com/",
+    categories: ["Backend & Infrastructure"],
+  },
+  {
+    key: "pydantic",
+    title: "Pydantic",
+    href: "https://docs.pydantic.dev/",
     categories: ["Backend & Infrastructure"],
   },
   {
@@ -132,6 +192,12 @@ export const TECH_STACK: TechStack[] = [
     key: "postgresql",
     title: "PostgreSQL",
     href: "https://www.postgresql.org/",
+    categories: ["Backend & Infrastructure"],
+  },
+  {
+    key: "postgis",
+    title: "PostGIS",
+    href: "https://postgis.net/",
     categories: ["Backend & Infrastructure"],
   },
   {
@@ -170,6 +236,12 @@ export const TECH_STACK: TechStack[] = [
     key: "github",
     title: "GitHub",
     href: "https://github.com/",
+    categories: ["Developer Tools"],
+  },
+  {
+    key: "github-actions",
+    title: "GitHub Actions",
+    href: "https://github.com/features/actions",
     categories: ["Developer Tools"],
   },
   {

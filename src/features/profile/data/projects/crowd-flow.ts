@@ -1,52 +1,54 @@
 import type { Project } from "../../types/projects";
 
-// Featured Project 1: CrowdFlow (Expanded)
+// Featured Project 1: CROWD FLOW
 export const crowdFlow: Project = {
   id: "crowdflow",
   slug: "crowd-flow",
   image: "/images/projects/crowd-flow.webp",
-  title: "CrowdFlow - Real-Time AI Crowd Monitoring",
+  title:
+    "CROWD FLOW - Crowd Intelligence System · AI-Powered Crowd Flow Analysis & Density Prediction System",
   period: {
     start: "09.2026", // TODO: confirm project dates
   },
-  link: "https://github.com/KVVISHRUTHI/CrowdFlow", // TODO: confirm repo URL
+  link: "https://github.com/KVVISHRUTHI/CrowdFlow", // TODO: paste your GitHub repo link
+  // liveLink: "https://...", // TODO: add your live demo link; until then the demo button shows "Demo coming soon"
   skills: [
+    "Python",
     "YOLOv8",
     "ByteTrack",
     "OpenCV",
-    "Python",
-    "FastAPI",
-    "React",
-    "Docker",
+    "Scikit-learn",
+    "Pandas",
+    "Joblib",
   ],
-  summary: "Real-time AI crowd monitoring from CCTV feeds for public safety",
-  description: `Real-time, AI-powered crowd monitoring system that turns live CCTV feeds into detection, tracking, and movement analytics for public safety applications.
-
-**Key Features:**
-- Real-time person detection on CCTV streams using YOLOv8 with OpenCV-based frame processing
-- Persistent ID tracking pipeline built on ByteTrack to eliminate duplicate counting and keep temporal consistency across frames
-- Flow-based predictive analytics that estimate crowd congestion trends from real-time movement rates
-- Live geospatial dashboard for monitoring hotspots and raising alerts
-- FastAPI backend serving analytics to a React frontend, containerised with Docker
-
-**Impact:**
-- Accurate, de-duplicated crowd counts through persistent multi-object tracking
-- Early congestion warnings from movement-rate trends instead of static head counts`,
+  summary: "AI Crowd Flow Analysis & Density Prediction System",
+  description: `A computer-vision and machine-learning system that monitors crowds in real time. It counts and tracks every person, measures density, maps how people move, and forecasts future crowd levels, so overcrowding risks are flagged early, before congestion turns dangerous.`,
   isExpanded: true,
   intro:
-    "CrowdFlow is a real-time, AI-powered crowd monitoring system built on live CCTV feeds. It detects and tracks people across frames, analyses how crowds move, and predicts congestion trends on a live geospatial dashboard built for public safety teams.",
+    "A computer-vision and machine-learning system that monitors crowds in real time. It counts and tracks every person, measures density, maps how people move, and forecasts future crowd levels, so overcrowding risks are flagged early, before congestion turns dangerous.",
   uniqueFeatures: [
-    "Real-time person detection on CCTV feeds using YOLOv8",
-    "Persistent ID tracking with ByteTrack that eliminates duplicate counting across video frames",
-    "Temporal consistency so the same person keeps the same ID as they move through the scene",
-    "Flow-based predictive analytics that estimate congestion trends from real-time movement rates",
-    "Live geospatial dashboard with monitoring and alerting",
-    "Containerised FastAPI + React stack with Docker for easy deployment",
+    "Real-Time Person Detection: YOLOv8 detects and counts people in live video streams.",
+    "Persistent ID Tracking: ByteTrack gives each person a stable ID that follows them across frames.",
+    "Crowd Density Analysis: Calculates density for each zone and labels the congestion level as Low, Moderate or High.",
+    "Crowd Flow Analysis: Uses tracked paths to show the direction, speed and pattern of movement through the area.",
+    "Predictive Crowd Forecasting: An MLP model predicts upcoming crowd counts from past counts, density, motion and time-based features.",
+    "Overcrowding Risk Indicators: Highlights congestion hotspots, estimates remaining capacity and raises early warnings.",
+    "Live Visualisation & Alerts: Draws bounding boxes, IDs, counts and density levels on the video, with alerts when a threshold is crossed.",
+    "Evaluation & Explainability: Reports MAE, RMSE and R2 for the forecasts, and uses feature importance to show which factors drive each prediction.",
   ],
   techStackDetail: [
-    { label: "Computer Vision", items: "YOLOv8, ByteTrack, OpenCV" },
-    { label: "Backend", items: "Python, FastAPI" },
-    { label: "Frontend", items: "React, live geospatial dashboard" },
-    { label: "DevOps", items: "Docker containers for deployment" },
+    {
+      label: "Computer Vision",
+      items: "YOLOv8 (Ultralytics), ByteTrack, OpenCV",
+    },
+    { label: "AI/ML", items: "Scikit-learn (MLP Regressor), NumPy, Pandas" },
+    {
+      label: "Explainability & Reporting",
+      items: "Scikit-learn permutation importance, Matplotlib",
+    },
+    { label: "Model Management", items: "Joblib" },
+    { label: "Backend", items: "Python" },
   ],
+  scopeNote:
+    "The system forecasts crowd counts and gives early warning of congestion to support crowd management. It does not guarantee that stampedes will be predicted or prevented.",
 };

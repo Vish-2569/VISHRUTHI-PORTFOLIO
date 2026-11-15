@@ -159,7 +159,7 @@ export default async function ProjectDetailPage({
                 <Github className="size-4" />
               </a>
             </SimpleTooltip>
-            {project.liveLink && (
+            {project.liveLink ? (
               <SimpleTooltip content="View live demo">
                 <a
                   href={project.liveLink}
@@ -169,6 +169,15 @@ export default async function ProjectDetailPage({
                 >
                   <ExternalLink className="size-4" />
                 </a>
+              </SimpleTooltip>
+            ) : (
+              <SimpleTooltip content="Demo coming soon">
+                <span
+                  aria-label="Live demo coming soon"
+                  className="flex size-8 cursor-default items-center justify-center rounded-full border border-dashed border-border/50 bg-background/50 text-muted-foreground/50"
+                >
+                  <ExternalLink className="size-4" />
+                </span>
               </SimpleTooltip>
             )}
           </div>
@@ -216,7 +225,16 @@ export default async function ProjectDetailPage({
             >
               <span className="mt-[7px] size-1.5 shrink-0 rounded-full bg-primary/50" />
               <span className="font-mono text-sm leading-relaxed text-muted-foreground">
-                {feature}
+                {feature.includes(": ") ? (
+                  <>
+                    <span className="font-semibold text-foreground/90">
+                      {feature.slice(0, feature.indexOf(": "))}:
+                    </span>{" "}
+                    {feature.slice(feature.indexOf(": ") + 2)}
+                  </>
+                ) : (
+                  feature
+                )}
               </span>
             </div>
           ))}
@@ -242,7 +260,7 @@ export default async function ProjectDetailPage({
                 i !== 0 && "border-t border-border/30"
               )}
             >
-              <span className="shrink-0 font-mono text-sm font-medium text-foreground/80 sm:w-32">
+              <span className="shrink-0 font-mono text-sm font-medium text-foreground/80 sm:w-56">
                 {entry.label}
               </span>
               <span className="font-mono text-sm text-muted-foreground">
@@ -252,6 +270,18 @@ export default async function ProjectDetailPage({
           ))}
         </div>
       </section>
+
+      {/* Scope note */}
+      {project.scopeNote && (
+        <section className="mt-8 rounded-lg border border-dashed border-border/60 bg-muted/20 px-4 py-3">
+          <p className="font-mono text-sm leading-relaxed text-muted-foreground">
+            <span className="font-semibold text-foreground/80">
+              Scope note:
+            </span>{" "}
+            {project.scopeNote}
+          </p>
+        </section>
+      )}
     </div>
   );
 }
