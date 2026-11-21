@@ -8,7 +8,7 @@ export const medBalanceQ: Project = {
   title:
     "MedBalance-Q - Quantum-Assisted, Expiry-Aware Essential Medicine Redistribution Platform",
   period: {
-    start: "10.2026", // TODO: confirm project date
+    start: "10.2026", // Quant-A-Maze 3.0
   },
   link: "https://github.com/Vish-2569/MedBalance-Q",
   // liveLink: "https://...", // TODO: add your live demo link; until then the demo button shows "Demo coming soon"

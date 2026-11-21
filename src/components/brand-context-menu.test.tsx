@@ -76,7 +76,7 @@ describe("BrandContextMenu", () => {
     openMenu();
 
     const download = screen.getByRole("menuitem", { name: /download/i });
-    expect(download).toHaveAttribute("href", "/vk-brand.zip");
+    expect(download).toHaveAttribute("href", "/kv-brand.zip");
     expect(download).toHaveAttribute("download");
   });
 });

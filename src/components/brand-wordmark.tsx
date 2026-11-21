@@ -16,7 +16,7 @@ export function BrandWordmark(props: React.ComponentProps<"svg">) {
         fill="currentColor"
         fontFamily="system-ui, -apple-system, sans-serif"
       >
-        vk
+        kv
       </text>
       <text
         x="50%"
@@ -37,7 +37,7 @@ export function BrandWordmark(props: React.ComponentProps<"svg">) {
 
 export function getWordmarkSVG(color: string) {
   return `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 800 200">
-    <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-size="120" font-weight="600" fill="${color}" font-family="system-ui, -apple-system, sans-serif">vk</text>
+    <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-size="120" font-weight="600" fill="${color}" font-family="system-ui, -apple-system, sans-serif">kv</text>
     <text x="50%" y="85%" dominant-baseline="middle" text-anchor="middle" font-size="32" font-weight="300" fill="${color}" opacity="0.7" font-family="system-ui, -apple-system, sans-serif">.dev</text>
   </svg>`;
 }

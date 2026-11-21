@@ -276,7 +276,7 @@ export function CommandMenu({ posts }: { posts: Post[] }) {
             </CommandItem>
 
             <CommandItem asChild>
-              <a href="/vk-brand.zip" download>
+              <a href="/kv-brand.zip" download>
                 <DownloadIcon />
                 Download Brand Assets
               </a>

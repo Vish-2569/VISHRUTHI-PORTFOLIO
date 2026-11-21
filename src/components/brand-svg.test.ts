@@ -10,13 +10,13 @@ function parseSvg(markup: string) {
 }
 
 describe("getMarkSVG", () => {
-  it("returns a standalone SVG that spells VK", () => {
+  it("returns a standalone SVG that spells KV", () => {
     const svg = parseSvg(getMarkSVG());
 
     expect(svg.tagName).toBe("svg");
     expect(svg.getAttribute("xmlns")).toBe("http://www.w3.org/2000/svg");
     expect(svg.querySelector("text")?.textContent?.replace(/\s/g, "")).toBe(
-      "VK"
+      "KV"
     );
   });
 
@@ -30,7 +30,7 @@ describe("getWordmarkSVG", () => {
     const svg = parseSvg(getWordmarkSVG("#123456"));
     const texts = [...svg.querySelectorAll("text")];
 
-    expect(texts.map((t) => t.textContent)).toEqual(["vk", ".dev"]);
+    expect(texts.map((t) => t.textContent)).toEqual(["kv", ".dev"]);
     expect(texts.map((t) => t.getAttribute("fill"))).toEqual([
       "#123456",
       "#123456",

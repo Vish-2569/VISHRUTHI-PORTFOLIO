@@ -8,9 +8,9 @@ export const crowdFlow: Project = {
   title:
     "CROWD FLOW - Crowd Intelligence System · AI-Powered Crowd Flow Analysis & Density Prediction System",
   period: {
-    start: "09.2026", // TODO: confirm project dates
+    start: "03.2026", // Trigenix 2026
   },
-  link: "https://github.com/KVVISHRUTHI/CrowdFlow", // TODO: paste your GitHub repo link
+  link: "https://github.com/Vish-2569/CROWD-FLOW-PREDICTION-SYSTEM",
   // liveLink: "https://...", // TODO: add your live demo link; until then the demo button shows "Demo coming soon"
   skills: [
     "Python",

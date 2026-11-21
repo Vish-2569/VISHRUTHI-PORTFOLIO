@@ -7,7 +7,7 @@ export const talentLens: Project = {
   image: "/images/projects/talentlens.webp",
   title: "TalentLens - AI-Powered Talent Decision Intelligence OS",
   period: {
-    start: "10.2026", // TODO: confirm project date
+    start: "10.2026", // Kernel Prime '26
   },
   link: "https://github.com/Vish-2569/talentlens",
   // liveLink: "https://...", // TODO: add your live demo link; until then the demo button shows "Demo coming soon"

@@ -7,7 +7,7 @@ export const mediBridgeAI: Project = {
   image: "/images/projects/medibridge-ai.webp",
   title: "MediBridge-AI - AI-Powered Verifiable Clinical Handoff Platform",
   period: {
-    start: "11.2026", // TODO: confirm project date
+    start: "08.2026", // Code O Clock 2026
   },
   link: "https://github.com/Vish-2569/MediBridge-AI",
   // liveLink: "https://...", // TODO: add your live demo link; until then the demo button shows "Demo coming soon"

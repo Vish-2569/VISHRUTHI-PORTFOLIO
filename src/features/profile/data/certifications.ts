@@ -5,6 +5,14 @@ import type { Certification } from "../types/certifications";
 // unless an online verification link is available.
 export const CERTIFICATIONS: Certification[] = [
   {
+    title: "Software Engineering Intern - AI & ML Training",
+    issuer: "Saveetha Engineering College",
+    certificateImageURL: "/images/certifications/saveetha-ai-ml-internship.png",
+    issueDate: "2026-07-25",
+    credentialID: "ESC-2026-JJML7A",
+    credentialURL: "/images/certifications/saveetha-ai-ml-internship.png",
+  },
+  {
     title: "Oracle Certified Professional: Java SE 21 Developer",
     issuer: "Oracle University",
     certificateImageURL: "/images/certifications/oracle-java-se-21-ocp.webp",
